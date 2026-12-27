@@ -7,28 +7,34 @@
   <title>Die Party vor dem Verfall – 26.06.2027</title>
   <style>
     :root {
-      --bg: #121212;
-      --card: #1e1e1e;
+      --bg: #0c0d10;
+      --card: rgba(24, 26, 32, 0.85);
       --accent: #ff6b35;
-      --accent-hover: #ff8555;
-      --text: #f3f3f3;
-      --muted: #a0a0a0;
-      --border: #333;
-      --sub-bg: #262626;
+      --accent-2: #ff9f1c;
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.09);
+      --sub-bg: rgba(255, 255, 255, 0.035);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 45%),
-                        radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 45%);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(255, 159, 28, 0.12) 0%, transparent 45%);
       color: var(--text);
       margin: 0;
-      padding: 2rem 1rem 4rem;
+      padding: 1.5rem 1rem 3.5rem;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -37,92 +43,121 @@
 
     .container {
       background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      padding: 2.25rem 2rem;
-      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
       max-width: 540px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(255, 107, 53, 0.15);
-      color: var(--accent);
+      background: rgba(255, 107, 53, 0.14);
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      color: #ff9466;
       font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      padding: 0.35rem 0.75rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 999px;
       margin-bottom: 1rem;
     }
 
     header {
       text-align: center;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.9rem;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.75rem, 6vw, 2.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 30%, #ffbe9e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .event-info {
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cd-box {
       background: var(--sub-bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.75rem;
+      border-radius: 12px;
+      padding: 0.6rem 0.25rem;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Event Info */
+    .event-info {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
+      gap: 0.9rem;
       font-size: 0.9rem;
     }
 
     .event-info div strong {
       display: block;
       color: var(--accent);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 0.2rem;
-    }
-
-    @media (max-width: 480px) {
-      .event-info {
-        grid-template-columns: 1fr;
-      }
-      .container {
-        padding: 1.75rem 1.25rem;
-      }
     }
 
     label {
       display: block;
       margin-top: 1.1rem;
       margin-bottom: 0.35rem;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: #d8d8d8;
+      color: #e5e7eb;
     }
 
     input[type="text"],
     select {
       width: 100%;
-      padding: 0.75rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.8rem 0.9rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: rgba(12, 13, 16, 0.85);
       color: var(--text);
       font-size: 1rem;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -132,7 +167,7 @@
     select:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.22);
     }
 
     .row {
@@ -142,32 +177,34 @@
 
     .row > div {
       flex: 1;
+      min-width: 0;
     }
 
-    .guest-box,
-    .hotel-options {
+    .guest-box {
       margin-top: 1rem;
       padding: 1rem;
       background: var(--sub-bg);
+      border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      border-radius: 8px;
+      border-radius: 14px;
       animation: fadeIn 0.25s ease-out;
     }
 
     .guest-box h3 {
-      margin: 0 0 0.25rem 0;
-      font-size: 0.9rem;
-      color: var(--accent);
+      margin: 0 0 0.2rem 0;
+      font-size: 0.82rem;
+      color: var(--accent-2);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
     .hotel-card {
       margin-top: 1.35rem;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed #444;
-      border-radius: 10px;
+      padding: 1.1rem;
+      background: rgba(255, 107, 53, 0.05);
+      border: 1px dashed rgba(255, 107, 53, 0.35);
+      border-radius: 16px;
+      width: 100%;
     }
 
     .checkbox-label {
@@ -177,12 +214,12 @@
       margin: 0;
       cursor: pointer;
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .checkbox-label input[type="checkbox"] {
-      width: 1.2rem;
-      height: 1.2rem;
+      width: 1.25rem;
+      height: 1.25rem;
       margin-top: 0.15rem;
       accent-color: var(--accent);
       cursor: pointer;
@@ -191,63 +228,84 @@
 
     .hotel-hint {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 0.25rem;
+      margin-top: 0.3rem;
       font-weight: 400;
     }
 
+    .hotel-options {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      background: rgba(12, 13, 16, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      animation: fadeIn 0.25s ease-out;
+    }
+
     .radio-group {
-      display: flex;
-      gap: 1rem;
-      margin-top: 0.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 0.6rem;
     }
 
     .radio-pill {
-      flex: 1;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--bg);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
       cursor: pointer;
       margin: 0;
       font-weight: 500;
       font-size: 0.92rem;
+      width: 100%;
+      min-width: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .radio-pill:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(255, 107, 53, 0.14);
     }
 
     .radio-pill input[type="radio"] {
       accent-color: var(--accent);
       margin: 0;
+      flex-shrink: 0;
     }
 
     button[type="submit"] {
       width: 100%;
       margin-top: 1.75rem;
-      padding: 0.9rem;
-      background: var(--accent);
-      color: #fff;
+      padding: 0.95rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
     }
 
     button[type="submit"]:hover {
-      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(255, 107, 53, 0.4);
     }
 
     button[type="submit"]:active {
-      transform: scale(0.99);
+      transform: scale(0.98);
     }
 
     button[type="submit"]:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+      transform: none;
     }
 
     .hidden {
@@ -261,22 +319,22 @@
     }
 
     .success-box .emoji {
-      font-size: 3rem;
-      margin-bottom: 0.75rem;
+      font-size: 3.2rem;
+      margin-bottom: 0.6rem;
     }
 
     .success-box h2 {
       margin: 0 0 0.5rem;
-      color: var(--accent);
+      color: var(--accent-2);
     }
 
     .error-msg {
       margin-top: 1rem;
-      padding: 0.75rem;
+      padding: 0.75rem 0.9rem;
       background: rgba(255, 68, 68, 0.15);
       border: 1px solid #ff4444;
       color: #ffaaaa;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.9rem;
     }
 
@@ -285,7 +343,25 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 1.25rem;
-      line-height: 1.4;
+      line-height: 1.45;
+    }
+
+    /* Mobile Optimierungen */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.6rem 1.15rem;
+        border-radius: 20px;
+      }
+      .event-info {
+        grid-template-columns: 1fr;
+      }
+      .row {
+        flex-direction: column;
+        gap: 0;
+      }
+      .radio-group {
+        grid-template-columns: 1fr;
+      }
     }
 
     @keyframes fadeIn {
@@ -300,8 +376,15 @@
     <header>
       <span class="badge">Gästeliste &bull; 119,5 Jahre vereinte Weisheit</span>
       <h1>Die Party vor dem Verfall</h1>
-      <p class="subtitle">Bevor der Lack komplett abblättert, wird noch mal ordentlich gefeiert. Trag dich kurz ein, damit wir genug Bier kaltstellen können.</p>
+      <p class="subtitle">Bevor der Lack komplett abblättert und die Knie das Wetter vorhersagen, wird noch mal ordentlich gefeiert. Trag dich kurz ein – sonst steht am Ende dein Bier nicht kalt.</p>
     </header>
+
+    <div class="countdown" id="countdown" aria-label="Countdown bis zur Party">
+      <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Tage</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Std</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Min</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Sek</span></div>
+    </div>
 
     <div class="event-info">
       <div>
@@ -317,7 +400,6 @@
 
     <div id="form-wrapper">
       <form id="party-form" action="https://formspree.io/f/mqpbwjzq" method="POST">
-        <!-- Unsichtbarer Spamschutz für Formspree -->
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="_subject" value="Neue Anmeldung: Die Party vor dem Verfall (26.06.2027)">
 
@@ -340,16 +422,14 @@
           <option value="4">4 (ich + 3 Begleitungen)</option>
         </select>
 
-        <!-- Dynamische Felder für Begleitpersonen -->
         <div id="begleitungen-container"></div>
 
-        <!-- Hotelzimmer-Abfrage -->
         <div class="hotel-card">
           <label class="checkbox-label">
             <input type="checkbox" id="hotel-bedarf" name="Hotel_Benötigt" value="Ja, bitte um Zimmertipp">
             <span>
-              <strong>Schlafplatz gesucht? (Hotelzimmer-Hilfe)</strong>
-              <span class="hotel-hint">Falls die Heimfahrt nach der Sause zu weit ist: Wir schauen gern nach einem passenden Hotel in der Nähe. <em>Kleiner Haken:</em> Schlafen müsst ihr da drin – und die Rechnung zahlt ihr schön selbst. 😉</span>
+              <strong>Schlafplatz gesucht? (Reisebüro „Verfall“)</strong>
+              <span class="hotel-hint">Falls die Heimfahrt nach der Sause zu weit ist, spielen wir gern dein persönliches Reisebüro und suchen ein solides Bett in der Nähe raus. <strong>Der Deal:</strong> Wir kümmern uns um die Tipps, du dich ums Auschecken – und die Rechnung geht natürlich aufs eigene Haus.</span>
             </span>
           </label>
 
@@ -358,11 +438,11 @@
             <div class="radio-group">
               <label class="radio-pill">
                 <input type="radio" name="Zimmertyp" value="Einzelzimmer">
-                Einzelzimmer
+                <span>Einzelzimmer</span>
               </label>
               <label class="radio-pill">
                 <input type="radio" name="Zimmertyp" value="Doppelzimmer">
-                Doppelzimmer
+                <span>Doppelzimmer</span>
               </label>
             </div>
           </div>
@@ -370,7 +450,7 @@
 
         <div id="error-box" class="error-msg hidden"></div>
 
-        <button type="submit" id="submit-btn">Verbindlich anmelden</button>
+        <button type="submit" id="submit-btn">Ich bin dabei – anmelden!</button>
 
         <p class="privacy-note">
           Keine Sorge: Eure Namen landen nicht öffentlich im Netz, sondern gehen direkt und diskret nur an uns.
@@ -378,7 +458,6 @@
       </form>
     </div>
 
-    <!-- Erfolgsmeldung nach dem Absenden -->
     <div id="success-box" class="success-box hidden">
       <div class="emoji">🍻</div>
       <h2>Sauber, du stehst auf der Liste!</h2>
@@ -387,6 +466,24 @@
   </main>
 
   <script>
+    // Live-Countdown bis 26.06.2027
+    const partyDate = new Date('2027-06-26T18:00:00+02:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, partyDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Dynamische Begleitpersonen
     const anzahlSelect = document.getElementById('anzahl');
     const container = document.getElementById('begleitungen-container');
     const hotelCheckbox = document.getElementById('hotel-bedarf');
@@ -397,7 +494,6 @@
     const errorBox = document.getElementById('error-box');
     const submitBtn = document.getElementById('submit-btn');
 
-    // Dynamische Felder für Begleitpersonen erzeugen
     anzahlSelect.addEventListener('change', () => {
       const anzahl = parseInt(anzahlSelect.value, 10);
       container.innerHTML = '';
@@ -427,7 +523,7 @@
       const radios = hotelOptions.querySelectorAll('input[type="radio"]');
       if (hotelCheckbox.checked) {
         hotelOptions.classList.remove('hidden');
-        radios[0].required = true; // Erzwingt Auswahl Einzel- oder Doppelzimmer
+        radios[0].required = true;
       } else {
         hotelOptions.classList.add('hidden');
         radios.forEach(r => {
@@ -437,7 +533,7 @@
       }
     });
 
-    // Formular per AJAX (fetch) an Formspree senden
+    // Formspree AJAX Submit
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       errorBox.classList.add('hidden');
@@ -450,9 +546,7 @@
         const response = await fetch(form.action, {
           method: form.method,
           body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
+          headers: { 'Accept': 'application/json' }
         });
 
         if (response.ok) {
@@ -465,13 +559,13 @@
             : 'Ups, da ging beim Absenden was schief. Versuch es bitte gleich nochmal.';
           errorBox.classList.remove('hidden');
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Verbindlich anmelden';
+          submitBtn.textContent = 'Ich bin dabei – anmelden!';
         }
       } catch (error) {
         errorBox.textContent = 'Verbindungsfehler – prüf kurz dein Internet und versuch es noch einmal.';
         errorBox.classList.remove('hidden');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Verbindlich anmelden';
+        submitBtn.textContent = 'Ich bin dabei – anmelden!';
       }
     });
   </script>
