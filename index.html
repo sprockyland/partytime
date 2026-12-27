@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Die Party vor dem Verfall – 26.06.2027</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --accent: #ff6b35;
+      --accent-hover: #ff8555;
+      --text: #f3f3f3;
+      --muted: #a0a0a0;
+      --border: #333;
+      --sub-bg: #262626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 45%);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2rem;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 107, 53, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .event-info {
+      background: var(--sub-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .event-info div strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.2rem;
+    }
+
+    @media (max-width: 480px) {
+      .event-info {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 1.75rem 1.25rem;
+      }
+    }
+
+    label {
+      display: block;
+      margin-top: 1.1rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #d8d8d8;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+    }
+
+    .row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    .guest-box,
+    .hotel-options {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--sub-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .guest-box h3 {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hotel-card {
+      margin-top: 1.35rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed #444;
+      border-radius: 10px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-top: 0.15rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hotel-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-weight: 400;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .radio-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .radio-pill input[type="radio"] {
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 1.75rem;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.99);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .success-box .emoji {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .success-box h2 {
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+    }
+
+    .error-msg {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: rgba(255, 68, 68, 0.15);
+      border: 1px solid #ff4444;
+      color: #ffaaaa;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      line-height: 1.4;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <span class="badge">Gästeliste &bull; 119,5 Jahre vereinte Weisheit</span>
+      <h1>Die Party vor dem Verfall</h1>
+      <p class="subtitle">Bevor der Lack komplett abblättert, wird noch mal ordentlich gefeiert. Trag dich kurz ein, damit wir genug Bier kaltstellen können.</p>
+    </header>
+
+    <div class="event-info">
+      <div>
+        <strong>Wann?</strong>
+        Samstag, 26.06.2027
+      </div>
+      <div>
+        <strong>Wo?</strong>
+        Wirtshaus Heide am Wasser<br>
+        <span style="color: var(--muted); font-size: 0.82rem;">Johannisthaler Chaussee, Berlin</span>
+      </div>
+    </div>
+
+    <div id="form-wrapper">
+      <form id="party-form" action="https://formspree.io/f/mqpbwjzq" method="POST">
+        <!-- Unsichtbarer Spamschutz für Formspree -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Neue Anmeldung: Die Party vor dem Verfall (26.06.2027)">
+
+        <div class="row">
+          <div>
+            <label for="vorname">Dein Vorname</label>
+            <input type="text" id="vorname" name="Hauptgast_Vorname" placeholder="z. B. Max" required>
+          </div>
+          <div>
+            <label for="nachname">Dein Nachname</label>
+            <input type="text" id="nachname" name="Hauptgast_Nachname" placeholder="z. B. Mustermann" required>
+          </div>
+        </div>
+
+        <label for="anzahl">Wie viele Personen schlagen insgesamt auf?</label>
+        <select id="anzahl" name="Anzahl_Personen">
+          <option value="1">1 (ich komme als einsamer Wolf)</option>
+          <option value="2">2 (ich + 1 Begleitung)</option>
+          <option value="3">3 (ich + 2 Begleitungen)</option>
+          <option value="4">4 (ich + 3 Begleitungen)</option>
+        </select>
+
+        <!-- Dynamische Felder für Begleitpersonen -->
+        <div id="begleitungen-container"></div>
+
+        <!-- Hotelzimmer-Abfrage -->
+        <div class="hotel-card">
+          <label class="checkbox-label">
+            <input type="checkbox" id="hotel-bedarf" name="Hotel_Benötigt" value="Ja, bitte um Zimmertipp">
+            <span>
+              <strong>Schlafplatz gesucht? (Hotelzimmer-Hilfe)</strong>
+              <span class="hotel-hint">Falls die Heimfahrt nach der Sause zu weit ist: Wir schauen gern nach einem passenden Hotel in der Nähe. <em>Kleiner Haken:</em> Schlafen müsst ihr da drin – und die Rechnung zahlt ihr schön selbst. 😉</span>
+            </span>
+          </label>
+
+          <div id="hotel-options" class="hotel-options hidden">
+            <label style="margin-top: 0;">Was für eine Koje darf's sein?</label>
+            <div class="radio-group">
+              <label class="radio-pill">
+                <input type="radio" name="Zimmertyp" value="Einzelzimmer">
+                Einzelzimmer
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="Zimmertyp" value="Doppelzimmer">
+                Doppelzimmer
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="error-box" class="error-msg hidden"></div>
+
+        <button type="submit" id="submit-btn">Verbindlich anmelden</button>
+
+        <p class="privacy-note">
+          Keine Sorge: Eure Namen landen nicht öffentlich im Netz, sondern gehen direkt und diskret nur an uns.
+        </p>
+      </form>
+    </div>
+
+    <!-- Erfolgsmeldung nach dem Absenden -->
+    <div id="success-box" class="success-box hidden">
+      <div class="emoji">🍻</div>
+      <h2>Sauber, du stehst auf der Liste!</h2>
+      <p class="subtitle">Deine Anmeldung ist sicher bei uns gelandet. Jetzt heißt es: Vorfreude pflegen, Leber trainieren und den 26.06.2027 fett im Kalender markieren.</p>
+    </div>
+  </main>
+
+  <script>
+    const anzahlSelect = document.getElementById('anzahl');
+    const container = document.getElementById('begleitungen-container');
+    const hotelCheckbox = document.getElementById('hotel-bedarf');
+    const hotelOptions = document.getElementById('hotel-options');
+    const form = document.getElementById('party-form');
+    const formWrapper = document.getElementById('form-wrapper');
+    const successBox = document.getElementById('success-box');
+    const errorBox = document.getElementById('error-box');
+    const submitBtn = document.getElementById('submit-btn');
+
+    // Dynamische Felder für Begleitpersonen erzeugen
+    anzahlSelect.addEventListener('change', () => {
+      const anzahl = parseInt(anzahlSelect.value, 10);
+      container.innerHTML = '';
+
+      for (let i = 2; i <= anzahl; i++) {
+        const box = document.createElement('div');
+        box.className = 'guest-box';
+        box.innerHTML = `
+          <h3>Begleitung ${i - 1}</h3>
+          <div class="row">
+            <div>
+              <label for="gast_${i}_vorname">Vorname</label>
+              <input type="text" id="gast_${i}_vorname" name="Begleitung_${i - 1}_Vorname" required>
+            </div>
+            <div>
+              <label for="gast_${i}_nachname">Nachname</label>
+              <input type="text" id="gast_${i}_nachname" name="Begleitung_${i - 1}_Nachname" required>
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+      }
+    });
+
+    // Hotel-Optionen ein-/ausblenden
+    hotelCheckbox.addEventListener('change', () => {
+      const radios = hotelOptions.querySelectorAll('input[type="radio"]');
+      if (hotelCheckbox.checked) {
+        hotelOptions.classList.remove('hidden');
+        radios[0].required = true; // Erzwingt Auswahl Einzel- oder Doppelzimmer
+      } else {
+        hotelOptions.classList.add('hidden');
+        radios.forEach(r => {
+          r.checked = false;
+          r.required = false;
+        });
+      }
+    });
+
+    // Formular per AJAX (fetch) an Formspree senden
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird übertragen...';
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          formWrapper.classList.add('hidden');
+          successBox.classList.remove('hidden');
+        } else {
+          const data = await response.json();
+          errorBox.textContent = data.errors
+            ? data.errors.map(err => err.message).join(', ')
+            : 'Ups, da ging beim Absenden was schief. Versuch es bitte gleich nochmal.';
+          errorBox.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Verbindlich anmelden';
+        }
+      } catch (error) {
+        errorBox.textContent = 'Verbindungsfehler – prüf kurz dein Internet und versuch es noch einmal.';
+        errorBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Verbindlich anmelden';
+      }
+    });
+  </script>
+
+</body>
+</html>
